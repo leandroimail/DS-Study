@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estudo Rápido - Curso ML/DS</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <span class="site-title">ML/DS Study</span>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="estudo-rapido.html" class="active">Estudo Rápido</a></li>
+          <li><a href="estudo-completo.html">Estudo Completo</a></li>
+          <li><a href="perguntas.html">Perguntas e Respostas</a></li>
+          <li><a href="referencias.html">Referências</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <ul class="breadcrumbs">
+        <li><a href="index.html">Home</a></li>
+        <li>Estudo Rápido</li>
+      </ul>
+
+      <div class="layout-with-sidebar">
+        <aside class="sidebar">
+          <h3>Tópicos</h3>
+          <ul>
+            <li><a href="#fundamentos">1. Fundamentos de ML</a></li>
+            <li><a href="#arvores">2. Árvores de Decisão</a></li>
+            <li><a href="#bagging-boosting">3. Bagging e Boosting</a></li>
+            <li><a href="#random-forest">4. Random Forest</a></li>
+            <li><a href="#gradient-boosting">5. Gradient Boosting</a></li>
+            <li><a href="#xgboost">6. XGBoost</a></li>
+            <li><a href="#lightgbm">7. LightGBM</a></li>
+            <li><a href="#svm">8. SVM</a></li>
+            <li><a href="#metricas-classificacao">9. Métricas de Classificação</a></li>
+            <li><a href="#metricas-regressao">10. Métricas de Regressão</a></li>
+            <li><a href="#balanceamento">11. Balanceamento de Classes</a></li>
+            <li><a href="#cross-validation">12. Cross-Validation</a></li>
+            <li><a href="#feature-engineering">13. Feature Engineering</a></li>
+            <li><a href="#shap">14. SHAP Values</a></li>
+            <li><a href="#optuna">15. Optuna</a></li>
+            <li><a href="#pipelines">16. Sklearn Pipelines</a></li>
+            <li><a href="#eda">17. EDA com Pandas/Profiling</a></li>
+            <li><a href="#reducao-dimensionalidade">18. Redução de Dimensionalidade</a></li>
+            <li><a href="#gaussian-process">19. Gaussian Processes</a></li>
+            <li><a href="#mlops">20. MLOps</a></li>
+          </ul>
+        </aside>
+
+        <div class="content">
+          <h1>Estudo Rápido</h1>
+          <p class="lead">Resumos intuitivos, analogias e perguntas de entrevista para cada tópico.</p>
+
+          <article id="fundamentos">
+            <h2>1. Fundamentos de ML</h2>
+            <img src="images/fundamentos-supervised-rapido.svg" alt="Header" class="topic-img header-svg">
+<div class="info-box analogy">
+              <strong>Analogia:</strong> Machine Learning é como ensinar um cachorro. Você não dá instruções específicas ("sente-se com a perna esquerda a 45 graus"). Você dá exemplos e o cachorro aprende padrões. ML faz o mesmo: dá exemplos (dados) e o algoritmo aprende padrões.
+            </div>
+            <img src="images/fundamentos-1-rapido.jpg" alt="Fundamentos de ML - imagem ilustrativa 1" class="topic-img">
+            <img src="images/fundamentos-2-rapido.jpg" alt="Fundamentos de ML - imagem ilustrativa 2" class="topic-img">
+            <div class="info-box summary">
+              <strong>Pontos-chave:</strong>
+              <ul>
+                <li><strong>Supervised Learning:</strong> Aprende com dados rotulados (input + resposta correta)</li>
+                <li><strong>Unsupervised Learning:</strong> Encontra padrões em dados sem rótulos</li>
+                <li><strong>Overfitting:</strong> O modelo "decora" os dados de treino, não generaliza</li>
+                <li><strong>Bias-Variance Tradeoff:</strong> Alto bias = underfitting, alta variance = overfitting</li>
+                <li><strong>Generalization:</strong> Capacidade de performar bem em dados novos</li>
+              </ul>
+            </div>
+
+<div class="theory-foundation">
+  <h4>📚 Fundamentação Teórica</h4>
+  <p>Machine Learning aprende padrões úteis a partir de exemplos e busca generalizar para dados novos. Em problemas supervisionados existe alvo explícito; em problemas não supervisionados, o objetivo é descobrir estrutura latente.</p>
+  <p>A noção de bias-variance explica por que modelos simples demais falham por rigidez e modelos complexos demais falham por sensibilidade ao ruído. Regularização, validação cruzada e escolha cuidadosa de features nascem desse equilíbrio.</p>
+  <p><strong>Conceitos-chave:</strong></p>
+  <ul>
+    <li><strong>Generalização:</strong> Capacidade de manter desempenho fora do treino.</li>
+    <li><strong>Bias:</strong> Erro sistemático por simplificação excessiva.</li>
+    <li><strong>Variance:</strong> Sensibilidade excessiva a ruídos do treino.</li>
+  </ul>
+</div>
+            <div class="info-box practice">
+              <strong>Na Prática:</strong> O Google Photos usa unsupervised learning para agrupar fotos do seu cachorro sem que você precise rotulá-las manualmente.
+            </div>
+            <div class="info-box pitfalls">
+              <strong>Armadilhas Comuns:</strong> Ignorar o desbalanceamento de classes, o que pode levar a métricas de accuracy enganosas em datasets onde uma classe é dominante (ex: detecção de fraude).
+            </div>
+            
+      <div class="info-box interview interview-question">
+        <strong>Perguntas de Entrevista:</strong>
+        <p class="question-prompt">Qual a principal característica do Bias-Variance Tradeoff?</p>
+        <p class="correct-answer-badge">Resposta correta: <strong>A</strong></p>
+        <div class="answer-options">
+
+<div class="option" data-correct="true">
+  <span class="option-letter">A</span>
+  <div class="option-body">
+    <span class="option-text">É o equilíbrio entre o erro por simplificação excessiva (bias) e o erro por sensibilidade ao ruído (variance).</span>
+    <div class="explanation correct">
+      <strong>✅ Correto:</strong> O tradeoff resume a tensão central da modelagem estatística: modelos simples erram por não captar o padrão e modelos complexos erram por reagir demais ao ruído.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">B</span>
+  <div class="option-body">
+    <span class="option-text">É uma técnica de Deep Learning para reduzir o tempo de treinamento.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Bias-variance é um conceito geral de generalização, não um algoritmo específico nem uma otimização computacional.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">C</span>
+  <div class="option-body">
+    <span class="option-text">Refere-se à diferença entre o tempo de treino e o tempo de inferência.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Tempo de treino e inferência medem custo computacional; bias e variance medem comportamento estatístico do erro.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">D</span>
+  <div class="option-body">
+    <span class="option-text">É um método de limpeza de dados para remover outliers.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Outliers podem afetar variância, mas o tradeoff não é um procedimento de limpeza e sim um princípio de escolha de complexidade.
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+            <div class="info-box see-also">
+              <strong>Ver também:</strong> <a href="#cross-validation">Cross-Validation</a> para combater overfitting.
+            </div>
+          </article>
+
+<article id="arvores">
+            <h2>2. Árvores de Decisão</h2>
+            <img src="images/arvores-tree-structure-rapido.svg" alt="Header" class="topic-img header-svg">
+<div class="info-box analogy">
+              <strong>Analogia:</strong> Uma árvore de decisão é como um jogo de 20 perguntas. "É maior que uma pessoa? Sim → Então é um elefante". Cada pergunta divide o espaço de possibilidades.
+            </div>
+            <img src="images/arvores-1-rapido.jpg" alt="Árvores de Decisão - imagem ilustrativa 1" class="topic-img">
+            <img src="images/arvores-2-rapido.jpg" alt="Árvores de Decisão - imagem ilustrativa 2" class="topic-img">
+            <div class="info-box summary">
+              <strong>Pontos-chave:</strong>
+              <ul>
+                <li><strong>Gini Impurity:</strong> Medida de "impureza" de um nó - menor = mais puro</li>
+                <li><strong>Entropy:</strong> Medida de aleatoriedade (SHANNON) - similar ao Gini</li>
+                <li><strong>Pruning:</strong> Podar ramos que não contribuem significativamente</li>
+                <li><strong>Max Depth:</strong> Limita a profundidade máxima para evitar overfitting</li>
+                <li><strong>Min Samples Split:</strong> Mínimo de amostras para dividir um nó</li>
+              </ul>
+            </div>
+
+<div class="theory-foundation">
+  <h4>📚 Fundamentação Teórica</h4>
+  <p>Árvores de decisão particionam o espaço de features em regras sucessivas do tipo “se-então”. Cada split tenta aumentar a pureza dos nós usando critérios como Gini ou entropia.</p>
+  <p>Como a busca é gulosa e local, hiperparâmetros como profundidade, mínimo de amostras e poda são fundamentais para evitar árvores que memorizaram exceções do treino.</p>
+  <p><strong>Conceitos-chave:</strong></p>
+  <ul>
+    <li><strong>Impureza:</strong> Mede mistura de classes em um nó.</li>
+    <li><strong>Split:</strong> Regra que separa observações em ramos.</li>
+    <li><strong>Poda:</strong> Remoção de ramos pouco úteis.</li>
+  </ul>
+</div>
+            <div class="info-box practice">
+              <strong>Na Prática:</strong> Bancos utilizam árvores de decisão para criar fluxos automáticos de aprovação de crédito baseados em regras claras (ex: se renda > X e score > Y, aprova).
+            </div>
+            <div class="info-box pitfalls">
+              <strong>Armadilhas Comuns:</strong> Não realizar o "Pruning" (poda). Árvores sem limite de profundidade tendem a criar regras para cada outlier, resultando em overfitting severo.
+            </div>
+            
+      <div class="info-box interview interview-question">
+        <strong>Perguntas de Entrevista:</strong>
+        <p class="question-prompt">Qual o impacto direto de aumentar drasticamente o parâmetro `max_depth`?</p>
+        <p class="correct-answer-badge">Resposta correta: <strong>A</strong></p>
+        <div class="answer-options">
+
+<div class="option" data-correct="true">
+  <span class="option-letter">A</span>
+  <div class="option-body">
+    <span class="option-text">Aumenta significativamente a chance de overfitting.</span>
+    <div class="explanation correct">
+      <strong>✅ Correto:</strong> Árvores profundas criam regras muito específicas, passam a memorizar detalhes do treino e perdem capacidade de generalização.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">B</span>
+  <div class="option-body">
+    <span class="option-text">Reduz o tempo de treinamento do modelo.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Mais profundidade gera mais divisões, mais nós e normalmente mais custo de treino e inferência.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">C</span>
+  <div class="option-body">
+    <span class="option-text">Torna o modelo mais simples e fácil de interpretar.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Quanto mais profunda a árvore, mais longa e opaca fica a cadeia de decisões.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">D</span>
+  <div class="option-body">
+    <span class="option-text">Melhora a generalização para qualquer tipo de dado.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Profundidade extra só ajuda se houver sinal real; em excesso, ela captura ruído e piora desempenho fora da amostra.
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+            <div class="info-box see-also">
+              <strong>Ver também:</strong> <a href="#random-forest">Random Forest</a> para entender como combinar múltiplas árvores.
+            </div>
+          </article>
+
+<article id="bagging-boosting">
+            <h2>3. Bagging e Boosting</h2>
+            <img src="images/bagging-ensemble-rapido.svg" alt="Header" class="topic-img header-svg">
+<div class="info-box analogy">
+              <strong>Analogia:</strong> Bagging é como pedir opinião a 100 pessoas e escolher a maioria. Boosting é como treinar um time onde cada membro aprende com os erros do anterior.
+            </div>
+            <img src="images/bagging-boosting-1-rapido.jpg" alt="Bagging e Boosting - imagem ilustrativa 1" class="topic-img">
+            <img src="images/bagging-boosting-2-rapido.jpg" alt="Bagging e Boosting - imagem ilustrativa 2" class="topic-img">
+            <div class="info-box summary">
+              <strong>Pontos-chave:</strong>
+              <ul>
+                <li><strong>Bagging (Bootstrap Aggregating):</strong> Múltiplos modelos em bootstraps paralelos - reduz variância</li>
+                <li><strong>Boosting:</strong> Modelos sequenciais que corrigem erros do anterior - reduz viés</li>
+                <li><strong>AdaBoost:</strong> Primeiro algoritmo de boosting, usa weighted samples</li>
+                <li><strong>Stacking:</strong> Combina predições de múltiplos modelos como features</li>
+                <li><strong>Ensemble:</strong> Combinar múltiplos modelos para melhor performance</li>
+              </ul>
+            </div>
+
+<div class="theory-foundation">
+  <h4>📚 Fundamentação Teórica</h4>
+  <p>Bagging e boosting são ensembles com objetivos distintos. Bagging reduz variância pela média de muitos modelos treinados em amostras bootstrap; boosting reduz viés ao corrigir erros iterativamente.</p>
+  <p>Na prática, bagging tende a ser mais estável e paralelo; boosting tende a ser mais poderoso em tabular data quando bem regulado.</p>
+  <p><strong>Conceitos-chave:</strong></p>
+  <ul>
+    <li><strong>Bootstrap:</strong> Reamostragem com reposição para gerar diversidade.</li>
+    <li><strong>Ensemble:</strong> Combinação de múltiplos estimadores.</li>
+    <li><strong>Boosting:</strong> Treinamento sequencial focado nos erros anteriores.</li>
+  </ul>
+</div>
+            <div class="info-box practice">
+              <strong>Na Prática:</strong> Bagging (ex: Random Forest) é excelente para paralelização em grandes clusters, enquanto Boosting (ex: XGBoost) costuma ser mais preciso em dados estruturados mas é inerentemente sequencial.
+            </div>
+            <div class="info-box pitfalls">
+              <strong>Armadilhas Comuns:</strong> Usar Boosting em datasets com muito ruído. Como o Boosting foca nos erros, ele pode acabar tentando "aprender" o ruído aleatório, causando overfitting rápido.
+            </div>
+            
+      <div class="info-box interview interview-question">
+        <strong>Perguntas de Entrevista:</strong>
+        <p class="question-prompt">Por que dizemos que o Bagging ajuda a reduzir a variância?</p>
+        <p class="correct-answer-badge">Resposta correta: <strong>A</strong></p>
+        <div class="answer-options">
+
+<div class="option" data-correct="true">
+  <span class="option-letter">A</span>
+  <div class="option-body">
+    <span class="option-text">Porque ele agrega as predições de múltiplos modelos independentes, cancelando parte dos erros aleatórios.</span>
+    <div class="explanation correct">
+      <strong>✅ Correto:</strong> A média ou votação entre modelos treinados em amostras bootstrap estabiliza a resposta final e reduz flutuações do estimador.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">B</span>
+  <div class="option-body">
+    <span class="option-text">Porque ele aumenta o peso das amostras que o modelo anterior errou.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Esse mecanismo é de boosting, especialmente AdaBoost, e atua focando nos erros sequencialmente.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">C</span>
+  <div class="option-body">
+    <span class="option-text">Porque ele reduz o número de features disponíveis para cada modelo.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Isso pode aparecer no Random Forest, mas a essência do bagging é amostragem com reposição e agregação.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">D</span>
+  <div class="option-body">
+    <span class="option-text">Porque ele utiliza apenas uma árvore de decisão muito profunda.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Uma única árvore profunda tende a ter variância alta; o bagging depende justamente de múltiplos modelos.
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+            <div class="info-box see-also">
+              <strong>Ver também:</strong> <a href="#xgboost">XGBoost</a> para ver o Boosting em ação.
+            </div>
+          </article>
+
+<article id="random-forest">
+            <h2>4. Random Forest</h2>
+            <img src="images/random-forest-rapido.svg" alt="Header" class="topic-img header-svg">
+<div class="info-box analogy">
+              <strong>Analogia:</strong> Random Forest é como uma committee de experts. Cada expert (árvore) dá sua opinião, e a decisão final é por votação. Além disso, cada expert só vê parte das features, garantindo diversidade.
+            </div>
+            <img src="images/random-forest-1-rapido.jpg" alt="Random Forest - imagem ilustrativa 1" class="topic-img">
+            <img src="images/random-forest-2-rapido.jpg" alt="Random Forest - imagem ilustrativa 2" class="topic-img">
+            <div class="info-box summary">
+              <strong>Pontos-chave:</strong>
+              <ul>
+                <li><strong>Bootstrapping:</strong> Cada árvore treina em uma amostra aleatória dos dados</li>
+                <li><strong>Feature Randomness:</strong> Cada splitting considera apenas um subconjunto de features</li>
+                <li><strong>Out-of-Bag (OOB):</strong> Amostras não usadas no bootstrapping para validação</li>
+                <li><strong>Feature Importance:</strong> Medida de quanto cada feature contribui para a decisão</li>
+                <li><strong>Não precisa de early stopping:</strong> É naturalmente robusto a overfitting</li>
+              </ul>
+            </div>
+
+<div class="theory-foundation">
+  <h4>📚 Fundamentação Teórica</h4>
+  <p>Random Forest combina bagging com aleatoriedade adicional nas features de cada split. Isso decorrela árvores e melhora o efeito da agregação.</p>
+  <p>O método também fornece erro OOB e importância de atributos, por isso virou baseline forte em dados tabulares.</p>
+  <p><strong>Conceitos-chave:</strong></p>
+  <ul>
+    <li><strong>OOB:</strong> Validação interna com amostras fora do bootstrap.</li>
+    <li><strong>Decorrelacionar:</strong> Fazer árvores errarem de formas diferentes.</li>
+    <li><strong>Importância:</strong> Estimativa de contribuição das features.</li>
+  </ul>
+</div>
+            <div class="info-box practice">
+              <strong>Na Prática:</strong> O Random Forest foi utilizado no sensor Kinect do Xbox para identificar partes do corpo humano em tempo real a partir de imagens de profundidade, devido à sua velocidade de inferência.
+            </div>
+            <div class="info-box pitfalls">
+              <strong>Armadilhas Comuns:</strong> Assumir que RF nunca sofre de overfitting. Embora robusto, se você tiver dados ruidosos e árvores sem limite de profundidade, a variância ainda pode ser um problema.
+            </div>
+            
+      <div class="info-box interview interview-question">
+        <strong>Perguntas de Entrevista:</strong>
+        <p class="question-prompt">O que é o erro Out-of-Bag (OOB) no Random Forest?</p>
+        <p class="correct-answer-badge">Resposta correta: <strong>A</strong></p>
+        <div class="answer-options">
+
+<div class="option" data-correct="true">
+  <span class="option-letter">A</span>
+  <div class="option-body">
+    <span class="option-text">É uma validação interna usando amostras que ficaram fora do bootstrap de cada árvore.</span>
+    <div class="explanation correct">
+      <strong>✅ Correto:</strong> Como cada árvore não vê todas as linhas, as que sobraram funcionam como mini-conjunto de validação sem criar um split extra.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">B</span>
+  <div class="option-body">
+    <span class="option-text">É o erro calculado em um conjunto de dados externo de teste.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> OOB usa o próprio treino de maneira inteligente; não é o mesmo que hold-out test set.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">C</span>
+  <div class="option-body">
+    <span class="option-text">É a perda de performance quando removemos features irrelevantes.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Isso descreve análise de importância de atributos, não a estimativa OOB.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">D</span>
+  <div class="option-body">
+    <span class="option-text">É uma métrica exclusiva para problemas de regressão linear.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> OOB aparece em ensembles baseados em bootstrap e serve tanto para classificação quanto regressão.
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+            <div class="info-box see-also">
+              <strong>Ver também:</strong> <a href="#shap">SHAP Values</a> para interpretar a importância das features no RF.
+            </div>
+          </article>
+
+<article id="gradient-boosting">
+            <h2>5. Gradient Boosting</h2>
+            <img src="images/gradient-boosting-rapido.svg" alt="Header" class="topic-img header-svg">
+<div class="info-box analogy">
+              <strong>Analogia:</strong> Gradient Boosting é como descer uma montanha de erros. Cada passo (árvore) te leva na direção que mais reduz o erro. O learning rate controla o tamanho do passo.
+            </div>
+            <img src="images/gradient-boosting-1-rapido.jpg" alt="Gradient Boosting - imagem ilustrativa 1" class="topic-img">
+            <img src="images/gradient-boosting-2-rapido.jpg" alt="Gradient Boosting - imagem ilustrativa 2" class="topic-img">
+            <div class="info-box summary">
+              <strong>Pontos-chave:</strong>
+              <ul>
+                <li><strong>Pseudo-residuals:</strong> O gradient da loss function indica a direção de maior erro</li>
+                <li><strong>Additive Training:</strong> Cada árvore nova é adicionada para corrigir erros anteriores</li>
+                <li><strong>Loss Functions:</strong> Regressão (L2), Classificação (LogLoss)</li>
+                <li><strong>Regularization:</strong> Learning rate, max depth, subsampling, min_child_weight</li>
+                <li><strong>Early Stopping:</strong> Para quando validação não melhora por N rodadas</li>
+              </ul>
+            </div>
+
+<div class="theory-foundation">
+  <h4>📚 Fundamentação Teórica</h4>
+  <p>Gradient Boosting constrói um ensemble de forma aditiva. Cada nova árvore aprende a direção do erro indicada pelo gradiente da loss.</p>
+  <p>Seu poder exige cuidado com regularização: learning rate, subsampling, profundidade e early stopping controlam overfitting.</p>
+  <p><strong>Conceitos-chave:</strong></p>
+  <ul>
+    <li><strong>Loss:</strong> Função de erro a minimizar.</li>
+    <li><strong>Pseudo-resíduo:</strong> Gradiente da perda na iteração atual.</li>
+    <li><strong>Learning rate:</strong> Escala da contribuição de cada árvore.</li>
+  </ul>
+</div>
+            <div class="info-box practice">
+              <strong>Na Prática:</strong> O Yahoo! utilizou Gradient Boosting por anos para otimizar o ranking de resultados de busca, garantindo que os links mais relevantes aparecessem primeiro.
+            </div>
+            <div class="info-box pitfalls">
+              <strong>Armadilhas Comuns:</strong> Ignorar o `Early Stopping`. Sem ele, o modelo continuará adicionando árvores indefinidamente, eventualmente decorando o ruído e sofrendo overfitting.
+            </div>
+            
+      <div class="info-box interview interview-question">
+        <strong>Perguntas de Entrevista:</strong>
+        <p class="question-prompt">O que são os “pseudo-resíduos” no contexto de Gradient Boosting?</p>
+        <p class="correct-answer-badge">Resposta correta: <strong>A</strong></p>
+        <div class="answer-options">
+
+<div class="option" data-correct="true">
+  <span class="option-letter">A</span>
+  <div class="option-body">
+    <span class="option-text">São os gradientes da função de perda que o modelo tenta corrigir a cada nova iteração.</span>
+    <div class="explanation correct">
+      <strong>✅ Correto:</strong> Cada árvore aprende a direção de maior erro segundo a loss, permitindo atualizar o ensemble de forma aditiva.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">B</span>
+  <div class="option-body">
+    <span class="option-text">São amostras com dados faltantes que o modelo ignora.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Valores faltantes são outro problema; pseudo-resíduos têm relação com otimização da função objetivo.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">C</span>
+  <div class="option-body">
+    <span class="option-text">É o erro residual que sobra apenas após a convergência final.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Eles são calculados em cada etapa do treino, não apenas ao final.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">D</span>
+  <div class="option-body">
+    <span class="option-text">Uma técnica para reduzir o número de árvores do ensemble.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Pseudo-resíduos viabilizam a construção das árvores, mas não equivalem a compressão do modelo.
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+            <div class="info-box see-also">
+              <strong>Ver também:</strong> <a href="#lightgbm">LightGBM</a> para uma evolução ultra-rápida do Gradient Boosting.
+            </div>
+          </article>
+
+<article id="xgboost">
+            <h2>6. XGBoost</h2>
+            <img src="images/xgboost-diagram-rapido.svg" alt="Header" class="topic-img header-svg">
+<div class="info-box analogy">
+              <strong>Analogia:</strong> XGBoost é um Gradient Boosting com esteroides. Ele adiciona regularização (como L1/L2 em regression), poda árvores automaticamente (gamma), e é extremamente otimizado para performance.
+            </div>
+            <img src="images/xgboost-1-rapido.jpg" alt="XGBoost - imagem ilustrativa 1" class="topic-img">
+            <img src="images/xgboost-2-rapido.jpg" alt="XGBoost - imagem ilustrativa 2" class="topic-img">
+            <div class="info-box summary">
+              <strong>Pontos-chave:</strong>
+              <ul>
+                <li><strong>Regularization:</strong> Lambda (L2) e Alpha (L1) nos pesos das folhas</li>
+                <li><strong>Pruning:</strong> usa gamma para podar árvores de trás para frente</li>
+                <li><strong>Sparsity-aware:</strong> Lida naturalmente com valores missing</li>
+                <li><strong>Histogram-based:</strong> Tree method 'hist' para maior velocidade</li>
+                <li><strong>Weighted Quantile Sketch:</strong> Para dados com pesos desiguais</li>
+              </ul>
+            </div>
+
+<div class="theory-foundation">
+  <h4>📚 Fundamentação Teórica</h4>
+  <p>XGBoost amplia o gradient boosting com regularização explícita e engenharia de performance. Ele lida bem com dados esparsos, poda árvores e acelera treino em dados tabulares.</p>
+  <p>Esse desempenho depende de tuning coordenado de profundidade, subsample, colsample e termos L1/L2.</p>
+  <p><strong>Conceitos-chave:</strong></p>
+  <ul>
+    <li><strong>Regularização:</strong> Penalização da complexidade do ensemble.</li>
+    <li><strong>Gamma:</strong> Ganho mínimo para criar um split.</li>
+    <li><strong>Sparsity-aware:</strong> Eficiência com dados faltantes ou esparsos.</li>
+  </ul>
+</div>
+            <div class="info-box practice">
+              <strong>Na Prática:</strong> O XGBoost dominou as competições do Kaggle em 2015-2016, estando presente em quase 60% das soluções vencedoras para problemas de dados estruturados.
+            </div>
+            <div class="info-box pitfalls">
+              <strong>Armadilhas Comuns:</strong> Não ajustar o hiperparâmetro `gamma` (min_split_loss). Sem ele, o modelo pode não realizar a poda necessária para evitar complexidade excessiva.
+            </div>
+            
+      <div class="info-box interview interview-question">
+        <strong>Perguntas de Entrevista:</strong>
+        <p class="question-prompt">Qual a principal inovação técnica do XGBoost em relação ao Gradient Boosting tradicional?</p>
+        <p class="correct-answer-badge">Resposta correta: <strong>A</strong></p>
+        <div class="answer-options">
+
+<div class="option" data-correct="true">
+  <span class="option-letter">A</span>
+  <div class="option-body">
+    <span class="option-text">Inclusão de regularização explícita e tratamento eficiente de dados esparsos.</span>
+    <div class="explanation correct">
+      <strong>✅ Correto:</strong> O XGBoost fortalece o boosting com penalização de complexidade, poda e engenharia de treino otimizada para dados tabulares.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">B</span>
+  <div class="option-body">
+    <span class="option-text">Uso de redes neurais convolucionais para processar tabelas.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> XGBoost continua sendo um método baseado em árvores, não uma CNN.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">C</span>
+  <div class="option-body">
+    <span class="option-text">Capacidade de processar apenas dados de imagem.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> O foco da biblioteca é justamente dados estruturados e tabulares.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">D</span>
+  <div class="option-body">
+    <span class="option-text">Eliminação total da necessidade de validação cruzada.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Mesmo com um algoritmo forte, validação continua necessária para tuning e estimativa honesta de generalização.
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+            <div class="info-box see-also">
+              <strong>Ver também:</strong> <a href="#optuna">Optuna</a> para tunar os diversos parâmetros do XGBoost.
+            </div>
+          </article>
+
+<article id="lightgbm">
+            <h2>7. LightGBM</h2>
+            <img src="images/lightgbm-leaf-rapido.svg" alt="Header" class="topic-img header-svg">
+<div class="info-box analogy">
+              <strong>Analogia:</strong> LightGBM é como uma planta que cresce em profundidade primeiro (leaf-wise), enquanto XGBoost cresce nível por nível (level-wise). Pense em uma árvore real - ela cresce dos galhos externos, não do tronco primeiro.
+            </div>
+            <img src="images/lightgbm-1-rapido.jpg" alt="LightGBM - imagem ilustrativa 1" class="topic-img">
+            <img src="images/lightgbm-2-rapido.jpg" alt="LightGBM - imagem ilustrativa 2" class="topic-img">
+            <div class="info-box summary">
+              <strong>Pontos-chave:</strong>
+              <ul>
+                <li><strong>Leaf-wise Growth:</strong> Cresce a folha com maior split gain, não nível por nível</li>
+                <li><strong>Histogram-based:</strong> Agrupa valores contínuos em bins discretos</li>
+                <li><strong>GOSS:</strong> Gradient-based One-Side Sampling - foca em samples com alto gradiente</li>
+                <li><strong>EFB:</strong> Exclusive Feature Bundling - bundla features mutex para poupar memória</li>
+                <li><strong>Categorical Features:</strong> Suporte nativo para features categóricas</li>
+              </ul>
+            </div>
+
+<div class="theory-foundation">
+  <h4>📚 Fundamentação Teórica</h4>
+  <p>LightGBM foi desenhado para escalar boosting em bases grandes. O crescimento leaf-wise e os histogramas aceleram muito o treino.</p>
+  <p>A mesma agressividade aumenta risco de overfitting em bases pequenas, o que torna `num_leaves` e `min_data_in_leaf` essenciais.</p>
+  <p><strong>Conceitos-chave:</strong></p>
+  <ul>
+    <li><strong>Leaf-wise:</strong> Expansão da folha de maior ganho.</li>
+    <li><strong>Histogram bins:</strong> Faixas discretas usadas para splits rápidos.</li>
+    <li><strong>GOSS:</strong> Amostragem que prioriza exemplos mais informativos.</li>
+  </ul>
+</div>
+            <div class="info-box practice">
+              <strong>Na Prática:</strong> Desenvolvido pela Microsoft, o LightGBM é amplamente usado em sistemas de recomendação e publicidade online, onde o volume de dados exige velocidade extrema de treino.
+            </div>
+            <div class="info-box pitfalls">
+              <strong>Armadilhas Comuns:</strong> Overfitting em datasets pequenos. Devido ao crescimento `leaf-wise`, ele pode criar árvores muito complexas rapidamente se o número de amostras for baixo.
+            </div>
+            
+      <div class="info-box interview interview-question">
+        <strong>Perguntas de Entrevista:</strong>
+        <p class="question-prompt">O que define o crescimento “leaf-wise” do LightGBM?</p>
+        <p class="correct-answer-badge">Resposta correta: <strong>A</strong></p>
+        <div class="answer-options">
+
+<div class="option" data-correct="true">
+  <span class="option-letter">A</span>
+  <div class="option-body">
+    <span class="option-text">Ele expande a folha que mais reduz a loss, independentemente do nível.</span>
+    <div class="explanation correct">
+      <strong>✅ Correto:</strong> Essa estratégia prioriza ganho máximo imediato e costuma gerar treino mais rápido e árvores mais agressivas.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">B</span>
+  <div class="option-body">
+    <span class="option-text">Ele expande todos os nós de um nível antes de descer para o próximo.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Isso descreve crescimento level-wise, mais comum em implementações tradicionais de boosting.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">C</span>
+  <div class="option-body">
+    <span class="option-text">Ele remove folhas aleatoriamente para acelerar o processo.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Remoção aleatória seria poda ou amostragem, não o critério de expansão do LightGBM.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">D</span>
+  <div class="option-body">
+    <span class="option-text">Ele só permite que a árvore cresça para a esquerda.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Leaf-wise não tem relação com direção visual da árvore, mas com escolha da melhor folha para dividir.
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+            <div class="info-box see-also">
+              <strong>Ver também:</strong> <a href="#balanceamento">Balanceamento</a> para lidar com classes raras no LightGBM.
+            </div>
+          </article>
+
+<article id="svm">
+            <h2>8. SVM (Support Vector Machines)</h2>
+            <img src="images/svm-hyperplane-rapido.svg" alt="Header" class="topic-img header-svg">
+<div class="info-box analogy">
+              <strong>Analogia:</strong> SVM encontra o maior corredor (margem) entre duas categorias. Os pontos mais próximos da fronteira (support vectors) definem o tamanho do corredor. Quanto maior a margem, melhor a generalização.
+            </div>
+            <img src="images/svm-1-rapido.jpg" alt="SVM / SVR - imagem ilustrativa 1" class="topic-img">
+            <img src="images/svm-2-rapido.jpg" alt="SVM / SVR - imagem ilustrativa 2" class="topic-img">
+            <div class="info-box summary">
+              <strong>Pontos-chave:</strong>
+              <ul>
+                <li><strong>Maximal Margin Classifier:</strong> Encontra o classificador de margem máxima</li>
+                <li><strong>Support Vectors:</strong> Os pontos que definem a margem</li>
+                <li><strong>Kernel Trick:</strong> Transforma dados para dimensões maiores sem computar explicitamente</li>
+                <li><strong>Kernels:</strong> Linear (dados linearmente separáveis), RBF (default), Poly</li>
+                <li><strong>Soft Margin:</strong> Permite algumas violações para dados reais</li>
+              </ul>
+            </div>
+
+<div class="theory-foundation">
+  <h4>📚 Fundamentação Teórica</h4>
+  <p>SVM procura o hiperplano de máxima margem, porque margens maiores costumam generalizar melhor. Os support vectors são os pontos críticos que definem a solução.</p>
+  <p>Kernels adicionam flexibilidade geométrica sem explicitar o espaço transformado, mas isso exige cuidado com escala e custo computacional.</p>
+  <p><strong>Conceitos-chave:</strong></p>
+  <ul>
+    <li><strong>Margem:</strong> Distância até os pontos mais críticos.</li>
+    <li><strong>Support vectors:</strong> Observações que definem a fronteira.</li>
+    <li><strong>Kernel:</strong> Função de similaridade para fronteiras não lineares.</li>
+  </ul>
+</div>
+            <div class="info-box practice">
+              <strong>Na Prática:</strong> Utilizado em bioinformática para classificação de genes e proteínas, além de ser um clássico para reconhecimento de caracteres manuscritos (OCR).
+            </div>
+            <div class="info-box pitfalls">
+              <strong>Armadilhas Comuns:</strong> Esquecer de realizar o escalonamento (Scaling) das features. Como o SVM calcula distâncias, uma feature com valores altos dominará as outras injustamente.
+            </div>
+            
+      <div class="info-box interview interview-question">
+        <strong>Perguntas de Entrevista:</strong>
+        <p class="question-prompt">Qual a função do “Kernel Trick” em um modelo SVM?</p>
+        <p class="correct-answer-badge">Resposta correta: <strong>A</strong></p>
+        <div class="answer-options">
+
+<div class="option" data-correct="true">
+  <span class="option-letter">A</span>
+  <div class="option-body">
+    <span class="option-text">Mapear implicitamente os dados para um espaço onde a separação linear fica possível.</span>
+    <div class="explanation correct">
+      <strong>✅ Correto:</strong> O kernel calcula similaridades como se os dados estivessem em dimensão maior, sem construir explicitamente esse espaço.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">B</span>
+  <div class="option-body">
+    <span class="option-text">Limpar automaticamente outliers do conjunto de dados.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Outliers são controlados por margem suave e parâmetro C, não pelo kernel.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">C</span>
+  <div class="option-body">
+    <span class="option-text">Reduzir o número de features para acelerar o treinamento.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Em geral o kernel aumenta a flexibilidade geométrica, não faz seleção de atributos.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">D</span>
+  <div class="option-body">
+    <span class="option-text">Converter problemas de classificação em regressão.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Existem versões de regressão com SVM, mas o kernel em si não muda o tipo do problema.
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+            <div class="info-box see-also">
+              <strong>Ver também:</strong> <a href="#feature-engineering">Feature Engineering</a> para entender a importância do Scaling.
+            </div>
+          </article>
+
+<article id="metricas-classificacao">
+            <h2>9. Métricas de Classificação</h2>
+            <img src="images/metricas-roc-rapido.svg" alt="Header" class="topic-img header-svg">
+<div class="info-box analogy">
+              <strong>Analogia:</strong> Accuracy é como acertar 90% das perguntas de múltipla escolha. Mas se 90% das perguntas são "Qual a capital do Brasil?", simplesmente marcar "Brasília" sempre dá 90% sem aprender nada!
+            </div>
+            <img src="images/metricas-classificacao-1-rapido.jpg" alt="Métricas de Classificação - imagem ilustrativa 1" class="topic-img">
+            <img src="images/metricas-classificacao-2-rapido.jpg" alt="Métricas de Classificação - imagem ilustrativa 2" class="topic-img">
+            <div class="info-box summary">
+              <strong>Pontos-chave:</strong>
+              <ul>
+                <li><strong>Accuracy:</strong> Proporção de acertos - falha com dados desbalanceados</li>
+                <li><strong>Precision:</strong> Dos que previmos positivos, quantos realmente são</li>
+                <li><strong>Recall (Sensitivity):</strong> Dos positivos reais, quantos identificamos</li>
+                <li><strong>F1-Score:</strong> Média harmônica de Precision e Recall</li>
+                <li><strong>ROC-AUC:</strong> Área sob curva ROC - robustez a limiar arbitrário</li>
+              </ul>
+            </div>
+
+<div class="theory-foundation">
+  <h4>📚 Fundamentação Teórica</h4>
+  <p>Métricas de classificação medem tipos diferentes de erro. Accuracy resume acerto global, enquanto precision e recall distinguem custos de falso positivo e falso negativo.</p>
+  <p>Thresholds e curvas ROC/PR mostram que o mesmo modelo muda muito dependendo do ponto de corte usado na decisão.</p>
+  <p><strong>Conceitos-chave:</strong></p>
+  <ul>
+    <li><strong>Precision:</strong> Qualidade das previsões positivas.</li>
+    <li><strong>Recall:</strong> Cobertura dos positivos reais.</li>
+    <li><strong>Threshold:</strong> Limite para converter probabilidade em classe.</li>
+  </ul>
+</div>
+            <div class="info-box practice">
+              <strong>Na Prática:</strong> Em diagnósticos de doenças graves (ex: Câncer), priorizamos o **Recall**, pois um "Falso Negativo" (dizer que o doente está saudável) é muito mais perigoso que um "Falso Positivo".
+            </div>
+            <div class="info-box pitfalls">
+              <strong>Armadilhas Comuns:</strong> Confiar apenas na **Accuracy** em datasets desbalanceados. Se 99% das transações são legítimas, um modelo burro que sempre diz "Legítimo" terá 99% de acerto, mas falhará em detectar fraudes.
+            </div>
+            
+      <div class="info-box interview interview-question">
+        <strong>Perguntas de Entrevista:</strong>
+        <p class="question-prompt">Em qual cenário o F1-Score é mais recomendado que a Accuracy?</p>
+        <p class="correct-answer-badge">Resposta correta: <strong>A</strong></p>
+        <div class="answer-options">
+
+<div class="option" data-correct="true">
+  <span class="option-letter">A</span>
+  <div class="option-body">
+    <span class="option-text">Quando as classes estão desbalanceadas e queremos equilibrar precision e recall.</span>
+    <div class="explanation correct">
+      <strong>✅ Correto:</strong> O F1 resume os dois lados do erro na classe positiva e evita a falsa sensação de qualidade da accuracy em bases desbalanceadas.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">B</span>
+  <div class="option-body">
+    <span class="option-text">Quando o objetivo é prever um valor numérico contínuo.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Para regressão usamos métricas como MAE, RMSE ou R², não F1.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">C</span>
+  <div class="option-body">
+    <span class="option-text">Quando o dataset é tão grande que a Accuracy demora para ser calculada.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> A escolha entre métricas é estatística, não motivada por custo computacional relevante.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">D</span>
+  <div class="option-body">
+    <span class="option-text">Apenas em problemas de aprendizado não supervisionado.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> F1 depende de rótulos verdadeiros, logo é uma métrica supervisionada.
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+            <div class="info-box see-also">
+              <strong>Ver também:</strong> <a href="#balanceamento">Balanceamento</a> para ver como melhorar essas métricas.
+            </div>
+          </article>
+
+<article id="metricas-regressao">
+            <h2>10. Métricas de Regressão</h2>
+            <img src="images/metricas-regressao-rapido.svg" alt="Header" class="topic-img header-svg">
+<div class="info-box analogy">
+              <strong>Analogia:</strong> MAE é como a diferença média em metros. RMSE é como a diferença média, mas erros grandes pesam mais (expoencialmente). R² é como a nota de 0 a 100 do modelo.
+            </div>
+            <img src="images/metricas-regressao-1-rapido.jpg" alt="Métricas de Regressão - imagem ilustrativa 1" class="topic-img">
+            <img src="images/metricas-regressao-2-rapido.jpg" alt="Métricas de Regressão - imagem ilustrativa 2" class="topic-img">
+            <div class="info-box summary">
+              <strong>Pontos-chave:</strong>
+              <ul>
+                <li><strong>MAE:</strong> Mean Absolute Error - robusto a outliers, unidades originais</li>
+                <li><strong>MSE:</strong> Mean Squared Error - penaliza mais erros grandes</li>
+                <li><strong>RMSE:</strong> Root MSE - volta às unidades originais</li>
+                <li><strong>R²:</strong> Proporção de variância explicada pelo modelo (0-1)</li>
+                <li><strong>MAPE:</strong> Mean Absolute Percentage Error - útil para séries positivas</li>
+              </ul>
+            </div>
+
+<div class="theory-foundation">
+  <h4>📚 Fundamentação Teórica</h4>
+  <p>Cada métrica de regressão enfatiza uma noção distinta de erro. MAE é linear e robusta; MSE/RMSE penalizam fortemente desvios grandes; R² mede ganho relativo sobre a média.</p>
+  <p>Escolher bem a métrica significa alinhar avaliação estatística com impacto operacional e escala do problema.</p>
+  <p><strong>Conceitos-chave:</strong></p>
+  <ul>
+    <li><strong>MAE:</strong> Erro absoluto médio.</li>
+    <li><strong>RMSE:</strong> Erro quadrático médio na unidade original.</li>
+    <li><strong>R²:</strong> Variância explicada pelo modelo.</li>
+  </ul>
+</div>
+            <div class="info-box practice">
+              <strong>Na Prática:</strong> Empresas de varejo usam o **MAPE** para prever estoque, pois é mais fácil explicar para um gerente que "o erro médio é de 5%" do que falar em "unidades ao quadrado".
+            </div>
+            <div class="info-box pitfalls">
+              <strong>Armadilhas Comuns:</strong> Usar **MSE** ou **RMSE** em dados com muitos outliers sem tratamento prévio. O termo quadrático fará com que um único erro gigante distorça completamente a métrica do modelo.
+            </div>
+            
+      <div class="info-box interview interview-question">
+        <strong>Perguntas de Entrevista:</strong>
+        <p class="question-prompt">Por que o RMSE é frequentemente preferido ao MSE em relatórios de negócios?</p>
+        <p class="correct-answer-badge">Resposta correta: <strong>A</strong></p>
+        <div class="answer-options">
+
+<div class="option" data-correct="true">
+  <span class="option-letter">A</span>
+  <div class="option-body">
+    <span class="option-text">Porque o RMSE volta para a mesma unidade da variável alvo, facilitando interpretação.</span>
+    <div class="explanation correct">
+      <strong>✅ Correto:</strong> Ao tirar a raiz quadrada, a métrica deixa de ficar em unidades ao quadrado e fica comunicável para negócio.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">B</span>
+  <div class="option-body">
+    <span class="option-text">Porque o RMSE é imune a outliers.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> RMSE continua sensível a erros grandes, justamente porque deriva do erro quadrático.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">C</span>
+  <div class="option-body">
+    <span class="option-text">Porque ele sempre resulta em um valor entre 0 e 1.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> RMSE pode assumir qualquer valor não negativo, dependendo da escala do alvo.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">D</span>
+  <div class="option-body">
+    <span class="option-text">Porque ele não exige o cálculo de raízes quadradas.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> A raiz quadrada é exatamente o passo que transforma MSE em RMSE.
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+            <div class="info-box see-also">
+              <strong>Ver também:</strong> <a href="#eda">EDA</a> para identificar os outliers que afetam essas métricas.
+            </div>
+          </article>
+
+<article id="balanceamento">
+            <h2>11. Balanceamento de Classes</h2>
+            <img src="images/balanceamento-rapido.svg" alt="Header" class="topic-img header-svg">
+<div class="info-box analogy">
+              <strong>Analogia:</strong> Se 99% das transações são legítimas, um modelo que sempre diz "legítimo" tem 99% de accuracy mas não serve para nada. Balanceamento é corrigir esse viés.
+            </div>
+            <img src="images/balanceamento-1-rapido.jpg" alt="Balanceamento de Classes - imagem ilustrativa 1" class="topic-img">
+            <img src="images/balanceamento-2-rapido.jpg" alt="Balanceamento de Classes - imagem ilustrativa 2" class="topic-img">
+            <div class="info-box summary">
+              <strong>Pontos-chave:</strong>
+              <ul>
+                <li><strong>Undersampling:</strong> Remove exemplos da classe majoritária</li>
+                <li><strong>Oversampling:</strong> Duplica exemplos da classe minoritária</li>
+                <li><strong>SMOTE:</strong> Cria exemplos sintéticos interpolando samples existentes</li>
+                <li><strong>class_weight:</strong> Pesa classes inversamente à frequência</li>
+                <li><strong>Ensemble:</strong> EasyEnsemble, BalancedRandomForest</li>
+              </ul>
+            </div>
+
+<div class="theory-foundation">
+  <h4>📚 Fundamentação Teórica</h4>
+  <p>Bases desbalanceadas fazem a loss priorizar a classe majoritária. Técnicas de balanceamento corrigem esse viés estatístico para que a classe rara tenha peso real na aprendizagem.</p>
+  <p>Reamostragem, pesos de classe e SMOTE são formas diferentes de aproximar o custo de erro ao custo de negócio.</p>
+  <p><strong>Conceitos-chave:</strong></p>
+  <ul>
+    <li><strong>Classe minoritária:</strong> Categoria rara, mas crítica.</li>
+    <li><strong>SMOTE:</strong> Geração sintética de exemplos da classe rara.</li>
+    <li><strong>Class weight:</strong> Peso maior para erros em classes menos frequentes.</li>
+  </ul>
+</div>
+            <div class="info-box practice">
+              <strong>Na Prática:</strong> Em detecção de fraudes financeiras, as fraudes representam menos de 0,1% dos dados. O uso de **class_weight='balanced'** ou **SMOTE** é obrigatório para o modelo aprender os padrões criminosos.
+            </div>
+            <div class="info-box pitfalls">
+              <strong>Armadilhas Comuns:</strong> Aplicar o **SMOTE** antes de fazer o split de Treino/Teste. Isso gera Data Leakage, pois o conjunto de teste conterá informações sintéticas "herdadas" do conjunto de treino.
+            </div>
+            
+      <div class="info-box interview interview-question">
+        <strong>Perguntas de Entrevista:</strong>
+        <p class="question-prompt">Como o algoritmo SMOTE gera novos exemplos sintéticos?</p>
+        <p class="correct-answer-badge">Resposta correta: <strong>A</strong></p>
+        <div class="answer-options">
+
+<div class="option" data-correct="true">
+  <span class="option-letter">A</span>
+  <div class="option-body">
+    <span class="option-text">Interpolando pontos entre exemplos reais da classe minoritária e seus vizinhos próximos.</span>
+    <div class="explanation correct">
+      <strong>✅ Correto:</strong> O método cria amostras plausíveis ao explorar a geometria local da classe rara em vez de apenas copiar registros.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">B</span>
+  <div class="option-body">
+    <span class="option-text">Duplicando exatamente os registros existentes da classe minoritária.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Isso é oversampling aleatório, não SMOTE.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">C</span>
+  <div class="option-body">
+    <span class="option-text">Removendo registros da classe majoritária até igualar os tamanhos.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Isso descreve undersampling, que é uma estratégia diferente.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">D</span>
+  <div class="option-body">
+    <span class="option-text">Alterando aleatoriamente rótulos da classe majoritária.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Trocar rótulos corrompe a verdade do problema e não é técnica válida de balanceamento.
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+            <div class="info-box see-also">
+              <strong>Ver também:</strong> <a href="#metricas-classificacao">Métricas de Classificação</a> para medir o impacto do balanceamento.
+            </div>
+          </article>
+
+<article id="cross-validation">
+            <h2>12. Cross-Validation</h2>
+            <img src="images/cross-validation-rapido.svg" alt="Header" class="topic-img header-svg">
+<div class="info-box analogy">
+              <strong>Analogia:</strong> Cross-validation é como testar um candidato com 5 entrevistas diferentes (folds). Se ele performa bem em todas, está pronto. Se performa bem só na primeira, provavelmente "cola".
+            </div>
+            <img src="images/cross-validation-1-rapido.jpg" alt="Cross-Validation e Data Leakage - imagem ilustrativa 1" class="topic-img">
+            <img src="images/cross-validation-2-rapido.jpg" alt="Cross-Validation e Data Leakage - imagem ilustrativa 2" class="topic-img">
+            <div class="info-box summary">
+              <strong>Pontos-chave:</strong>
+              <ul>
+                <li><strong>K-Fold:</strong> Divide em K partes, treina em K-1, valida em 1</li>
+                <li><strong>Stratified K-Fold:</strong> Mantém proporção das classes em cada fold</li>
+                <li><strong>Leave-One-Out:</strong> K = n, para datasets pequenos</li>
+                <li><strong>Time Series Split:</strong> Não embaralha, respeita ordem temporal</li>
+                <li><strong>Nested CV:</strong> Para tune hyperparameters sem leakage</li>
+              </ul>
+            </div>
+
+<div class="theory-foundation">
+  <h4>📚 Fundamentação Teórica</h4>
+  <p>Cross-validation repete treino e validação em múltiplos cortes para medir estabilidade e reduzir dependência de um único split.</p>
+  <p>A versão correta depende da estrutura do dado: estratificação para classificação, divisões temporais para séries e nested CV para tuning sério.</p>
+  <p><strong>Conceitos-chave:</strong></p>
+  <ul>
+    <li><strong>Fold:</strong> Partição usada em treino/validação.</li>
+    <li><strong>Estratificação:</strong> Preservação da proporção de classes.</li>
+    <li><strong>Nested CV:</strong> Separação entre tuning e avaliação.</li>
+  </ul>
+</div>
+            <div class="info-box practice">
+              <strong>Na Prática:</strong> É a ferramenta fundamental para garantir que um modelo de ML terá performance estável em produção, e não apenas "deu sorte" em um split de dados específico.
+            </div>
+            <div class="info-box pitfalls">
+              <strong>Armadilhas Comuns:</strong> Usar o **K-Fold** tradicional para Séries Temporais. Você acabará usando dados do "futuro" para treinar o modelo a prever o "passado", invalidando o teste.
+            </div>
+            
+      <div class="info-box interview interview-question">
+        <strong>Perguntas de Entrevista:</strong>
+        <p class="question-prompt">Por que o Stratified K-Fold é preferível ao K-Fold comum em classificação?</p>
+        <p class="correct-answer-badge">Resposta correta: <strong>A</strong></p>
+        <div class="answer-options">
+
+<div class="option" data-correct="true">
+  <span class="option-letter">A</span>
+  <div class="option-body">
+    <span class="option-text">Porque preserva a proporção das classes em cada fold.</span>
+    <div class="explanation correct">
+      <strong>✅ Correto:</strong> A estratificação evita folds “azarados” com poucas ocorrências da classe minoritária e produz avaliação mais estável.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">B</span>
+  <div class="option-body">
+    <span class="option-text">Porque ele treina o modelo significativamente mais rápido.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> O custo é parecido; a vantagem é representatividade estatística.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">C</span>
+  <div class="option-body">
+    <span class="option-text">Porque elimina a necessidade de conjunto de teste separado.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Ainda é recomendável manter um teste final intocado para avaliação definitiva.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">D</span>
+  <div class="option-body">
+    <span class="option-text">Porque funciona apenas para regressão.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Estratificação foi pensada justamente para distribuição de classes em classificação.
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+            <div class="info-box see-also">
+              <strong>Ver também:</strong> <a href="#optuna">Optuna</a>, que utiliza CV internamente para buscar parâmetros.
+            </div>
+          </article>
+
+<article id="feature-engineering">
+            <h2>13. Feature Engineering</h2>
+            <img src="images/feature-engineering-rapido.svg" alt="Header" class="topic-img header-svg">
+<div class="info-box analogy">
+              <strong>Analogia:</strong> Feature engineering é como preparar ingredientes. Pior receita com bons ingredientes pode ser melhor que boa receita com ingredientes ruins. Transformar dados brutos em features úteis é crucial.
+            </div>
+            <img src="images/feature-engineering-1-rapido.jpg" alt="Feature Engineering - imagem ilustrativa 1" class="topic-img">
+            <img src="images/feature-engineering-2-rapido.jpg" alt="Feature Engineering - imagem ilustrativa 2" class="topic-img">
+            <div class="info-box summary">
+              <strong>Pontos-chave:</strong>
+              <ul>
+                <li><strong>Encoding:</strong> Label encoding, One-hot, Target encoding</li>
+                <li><strong>Scaling:</strong> StandardScaler, MinMaxScaler, RobustScaler</li>
+                <li><strong>Binning:</strong> Discretizar variáveis contínuas</li>
+                <li><strong>Interaction Features:</strong> x1*x2, x1², x1/x2</li>
+                <li><strong>Feature Selection:</strong> Remove features redundantes ou irrelevantes</li>
+              </ul>
+            </div>
+
+<div class="theory-foundation">
+  <h4>📚 Fundamentação Teórica</h4>
+  <p>Feature engineering transforma dados crus em representações úteis para o modelo. Em tabular data, essa etapa frequentemente gera mais ganho do que trocar o algoritmo final.</p>
+  <p>Escala, encoding e interações precisam refletir a hipótese do modelo e o domínio do problema para evitar perda de sinal ou leakage.</p>
+  <p><strong>Conceitos-chave:</strong></p>
+  <ul>
+    <li><strong>Encoding:</strong> Conversão de categorias para formato numérico.</li>
+    <li><strong>Scaling:</strong> Padronização de magnitude entre variáveis.</li>
+    <li><strong>Leakage:</strong> Uso indevido de informação futura ou externa.</li>
+  </ul>
+</div>
+            <div class="info-box practice">
+              <strong>Na Prática:</strong> Em modelos de precificação de imóveis, a feature "Preço por m²" costuma ser muito mais preditiva do que a Área ou o Preço sozinhos. Criar conhecimento de domínio em forma de dados é a chave do sucesso.
+            </div>
+            <div class="info-box pitfalls">
+              <strong>Armadilhas Comuns:</strong> **Target Leakage**. Incluir no treino informações que o modelo não teria no momento da predição real (ex: usar "Data de Cancelamento" como feature para prever se um cliente vai cancelar o serviço).
+            </div>
+            
+      <div class="info-box interview interview-question">
+        <strong>Perguntas de Entrevista:</strong>
+        <p class="question-prompt">Qual a principal diferença entre One-Hot Encoding e Label Encoding?</p>
+        <p class="correct-answer-badge">Resposta correta: <strong>A</strong></p>
+        <div class="answer-options">
+
+<div class="option" data-correct="true">
+  <span class="option-letter">A</span>
+  <div class="option-body">
+    <span class="option-text">O One-Hot cria colunas binárias por categoria; o Label atribui um inteiro para cada categoria.</span>
+    <div class="explanation correct">
+      <strong>✅ Correto:</strong> One-Hot evita impor ordem artificial entre categorias nominais, enquanto Label compacta a representação em um único código.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">B</span>
+  <div class="option-body">
+    <span class="option-text">O One-Hot preserva a ordem natural das categorias.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Na verdade ele trata categorias como independentes e sem hierarquia ordinal.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">C</span>
+  <div class="option-body">
+    <span class="option-text">O Label Encoding é a única forma de lidar com NaN.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Valores faltantes são resolvidos com imputação, não com um tipo específico de encoding.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">D</span>
+  <div class="option-body">
+    <span class="option-text">O One-Hot deve ser usado apenas quando há mais de 100 categorias.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Muitas categorias tornam o One-Hot caro; nesses casos costuma-se buscar alternativas como target encoding.
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+            <div class="info-box see-also">
+              <strong>Ver também:</strong> <a href="#pipelines">Sklearn Pipelines</a> para organizar suas transformações de features.
+            </div>
+          </article>
+
+<article id="shap">
+            <h2>14. SHAP Values</h2>
+            <img src="images/shap-waterfall-rapido.svg" alt="Header" class="topic-img header-svg">
+<div class="info-box analogy">
+              <strong>Analogia:</strong> SHAP é como atribuir crédito a cada feature pelo resultado final. Se você ganhou R$100 em uma aposta, cada feature contribuiu uma quantia para esse resultado (Shapley values da teoria dos jogos).
+            </div>
+            <img src="images/shap-1-rapido.jpg" alt="SHAP - Explicabilidade - imagem ilustrativa 1" class="topic-img">
+            <img src="images/shap-2-rapido.jpg" alt="SHAP - Explicabilidade - imagem ilustrativa 2" class="topic-img">
+            <div class="info-box summary">
+              <strong>Pontos-chave:</strong>
+              <ul>
+                <li><strong>Global Importance:</strong> Média dos valores absolutos de SHAP em todas as samples</li>
+                <li><strong>Local Importance:</strong> Explica predição individual, soma = predição - base</li>
+                <li><strong>TreeExplainer:</strong> Otimizado para modelos de árvore (XGBoost, LightGBM, RF)</li>
+                <li><strong>KernelExplainer:</strong> Genérico, mais lento</li>
+                <li><strong>Dependence Plots:</strong> Mostra efeito de cada feature vs valor</li>
+              </ul>
+            </div>
+
+<div class="theory-foundation">
+  <h4>📚 Fundamentação Teórica</h4>
+  <p>SHAP usa a lógica de valores de Shapley para distribuir a previsão entre as features. Isso produz explicações locais consistentes e, por agregação, visão global do modelo.</p>
+  <p>Ele explica como o modelo decidiu, não por que o fenômeno acontece no mundo real; por isso, interpretação exige contexto.</p>
+  <p><strong>Conceitos-chave:</strong></p>
+  <ul>
+    <li><strong>Base value:</strong> Predição média usada como referência.</li>
+    <li><strong>Contribuição marginal:</strong> Impacto incremental de uma feature.</li>
+    <li><strong>Explicação local:</strong> Justificativa de uma predição específica.</li>
+  </ul>
+</div>
+            <div class="info-box practice">
+              <strong>Na Prática:</strong> Utilizado por bancos para gerar a "carta de negativa" de crédito, explicando juridicamente quais fatores (ex: score baixo, renda insuficiente) levaram à decisão do algoritmo.
+            </div>
+            <div class="info-box pitfalls">
+              <strong>Armadilhas Comuns:</strong> Confundir **Correlação com Causalidade**. O SHAP diz que uma feature foi importante para o *modelo*, não necessariamente que ela é a causa real do fenômeno no mundo físico.
+            </div>
+            
+      <div class="info-box interview interview-question">
+        <strong>Perguntas de Entrevista:</strong>
+        <p class="question-prompt">O que significa um SHAP value de +0.5 para a feature “Idade” em uma predição específica?</p>
+        <p class="correct-answer-badge">Resposta correta: <strong>A</strong></p>
+        <div class="answer-options">
+
+<div class="option" data-correct="true">
+  <span class="option-letter">A</span>
+  <div class="option-body">
+    <span class="option-text">Que a idade empurrou a predição 0.5 unidades acima do valor-base do modelo.</span>
+    <div class="explanation correct">
+      <strong>✅ Correto:</strong> SHAP distribui a diferença entre previsão individual e baseline entre as features conforme contribuição marginal.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">B</span>
+  <div class="option-body">
+    <span class="option-text">Que a pessoa tem 0.5 anos a mais que a média.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> SHAP não mede valor bruto da variável, e sim impacto da variável na saída do modelo.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">C</span>
+  <div class="option-body">
+    <span class="option-text">Que o modelo tem 50% de certeza de que a idade é o fator principal.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Valor SHAP não é probabilidade nem confiança estatística.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">D</span>
+  <div class="option-body">
+    <span class="option-text">Que a predição final do modelo será obrigatoriamente 0.5.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> A previsão final é a soma do baseline com as contribuições de todas as features, não de uma só.
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+            <div class="info-box see-also">
+              <strong>Ver também:</strong> <a href="#random-forest">Random Forest</a>, um dos modelos mais explicados via SHAP.
+            </div>
+          </article>
+
+<article id="optuna">
+            <h2>15. Optuna (Hyperparameter Tuning)</h2>
+            <img src="images/optuna-search-rapido.svg" alt="Header" class="topic-img header-svg">
+<div class="info-box analogy">
+              <strong>Analogia:</strong> Optuna é como um professor particular inteligente. Em vez de testar todas combinações (GridSearch), ele aprende com cada tentativa e foca no que parece mais promissor (Bayesian optimization).
+            </div>
+            <img src="images/optuna-1-rapido.jpg" alt="Optuna - Hyperparameter Tuning - imagem ilustrativa 1" class="topic-img">
+            <img src="images/optuna-2-rapido.jpg" alt="Optuna - Hyperparameter Tuning - imagem ilustrativa 2" class="topic-img">
+            <div class="info-box summary">
+              <strong>Pontos-chave:</strong>
+              <ul>
+                <li><strong>TPE (Tree-structured Parzen Estimator):</strong> Algoritmo de Bayesian optimization</li>
+                <li><strong>Pruning:</strong> Para trials pouco promissores precocemente</li>
+                <li><strong>Search Spaces:</strong> Define ranges para cada hyperparameter</li>
+                <li><strong>Integrations:</strong> Suporte nativo para Sklearn, XGBoost, LightGBM, etc.</li>
+                <li><strong>Dashboard:</strong> Visualização de trials e otimização</li>
+              </ul>
+            </div>
+
+<div class="theory-foundation">
+  <h4>📚 Fundamentação Teórica</h4>
+  <p>Optuna automatiza tuning como busca inteligente. Em vez de testar tudo, ele aprende com trials anteriores e concentra esforço em regiões promissoras.</p>
+  <p>Pruning reduz custo computacional ao interromper cedo tentativas ruins, melhorando o uso do orçamento experimental.</p>
+  <p><strong>Conceitos-chave:</strong></p>
+  <ul>
+    <li><strong>Search space:</strong> Faixa permitida para cada hiperparâmetro.</li>
+    <li><strong>TPE:</strong> Método probabilístico de sugestão de trials.</li>
+    <li><strong>Pruning:</strong> Interrupção antecipada de trials ruins.</li>
+  </ul>
+</div>
+            <div class="info-box practice">
+              <strong>Na Prática:</strong> Automação completa do ajuste de modelos complexos de Deep Learning ou Gradient Boosting, economizando centenas de horas de tentativa e erro manual dos cientistas de dados.
+            </div>
+            <div class="info-box pitfalls">
+              <strong>Armadilhas Comuns:</strong> Definir "search spaces" errados. Se você buscar o `learning_rate` entre 1 e 10 (em vez de 0.001 e 0.1), o Optuna perderá tempo em regiões inúteis dos parâmetros.
+            </div>
+            
+      <div class="info-box interview interview-question">
+        <strong>Perguntas de Entrevista:</strong>
+        <p class="question-prompt">Como o Optuna decide quais valores de parâmetros testar a seguir?</p>
+        <p class="correct-answer-badge">Resposta correta: <strong>A</strong></p>
+        <div class="answer-options">
+
+<div class="option" data-correct="true">
+  <span class="option-letter">A</span>
+  <div class="option-body">
+    <span class="option-text">Usando otimização bayesiana/TPE para aprender com trials anteriores e explorar regiões promissoras.</span>
+    <div class="explanation correct">
+      <strong>✅ Correto:</strong> O algoritmo modela onde bons resultados aparecem e direciona a busca com mais eficiência que tentativas cegas.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">B</span>
+  <div class="option-body">
+    <span class="option-text">Testando todas as combinações possíveis em uma grade fixa.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Isso é Grid Search, que é exaustivo e costuma ser bem mais caro.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">C</span>
+  <div class="option-body">
+    <span class="option-text">Selecionando valores totalmente aleatórios sem memória.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Busca aleatória ignora o histórico; Optuna explora esse histórico para ser mais eficiente.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">D</span>
+  <div class="option-body">
+    <span class="option-text">Perguntando ao cientista de dados qual valor testar a cada rodada.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> A busca é automatizada, embora o usuário defina espaço e objetivo.
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+            <div class="info-box see-also">
+              <strong>Ver também:</strong> <a href="#xgboost">XGBoost</a>, que possui dezenas de hiperparâmetros ideais para o Optuna.
+            </div>
+          </article>
+
+<article id="pipelines">
+            <h2>16. Sklearn Pipelines</h2>
+            <img src="images/pipelines-flow-rapido.svg" alt="Header" class="topic-img header-svg">
+<div class="info-box analogy">
+              <strong>Analogia:</strong> Pipeline é como uma linha de produção. Cada estação faz uma transformação (padronizar → codificar → modelar). O produto final sai pronto, sem contaminação entre etapas.
+            </div>
+            <img src="images/pipelines-1-rapido.jpg" alt="Scikit-learn & Pipelines - imagem ilustrativa 1" class="topic-img">
+            <img src="images/pipelines-2-rapido.jpg" alt="Scikit-learn & Pipelines - imagem ilustrativa 2" class="topic-img">
+            <div class="info-box summary">
+              <strong>Pontos-chave:</strong>
+              <ul>
+                <li><strong>make_pipeline:</strong> Cria pipeline automaticamente pelo nome das steps</li>
+                <li><strong>Pipeline:</strong> Permite nomear steps explicitamente</li>
+                <li><strong>ColumnTransformer:</strong> Aplica transforms diferentes a colunas diferentes</li>
+                <li><strong>Preprocessing:</strong> Evita data leakage ao aplicar transforms dentro da validação cruzada</li>
+                <li><strong>FeatureUnion:</strong> Combina features de múltiplos paths</li>
+              </ul>
+            </div>
+
+<div class="theory-foundation">
+  <h4>📚 Fundamentação Teórica</h4>
+  <p>Pipelines formalizam o fluxo completo de pré-processamento e modelagem. Isso garante ordem correta, reprodutibilidade e consistência entre treino, validação e produção.</p>
+  <p>O maior ganho teórico é prevenir leakage, já que transformações passam a ser ajustadas apenas dentro das partições de treino.</p>
+  <p><strong>Conceitos-chave:</strong></p>
+  <ul>
+    <li><strong>Pipeline:</strong> Encadeamento de transformações e estimador.</li>
+    <li><strong>ColumnTransformer:</strong> Tratamento distinto por grupo de colunas.</li>
+    <li><strong>Reprodutibilidade:</strong> Mesmo fluxo aplicado do mesmo modo sempre.</li>
+  </ul>
+</div>
+            <div class="info-box practice">
+              <strong>Na Prática:</strong> Essencial para o deploy em produção. Ao exportar um Pipeline como um arquivo (pickle/joblib), você garante que o tratamento dos dados da API será idêntico ao do treinamento.
+            </div>
+            <div class="info-box pitfalls">
+              <strong>Armadilhas Comuns:</strong> Realizar o scaling (`fit`) fora do Pipeline. Se você escalonar o dataset inteiro antes do split, terá **Data Leakage**, pois o treino saberá a média e o desvio padrão do teste.
+            </div>
+            
+      <div class="info-box interview interview-question">
+        <strong>Perguntas de Entrevista:</strong>
+        <p class="question-prompt">Qual a principal função do `ColumnTransformer` dentro de um Pipeline do Sklearn?</p>
+        <p class="correct-answer-badge">Resposta correta: <strong>A</strong></p>
+        <div class="answer-options">
+
+<div class="option" data-correct="true">
+  <span class="option-letter">A</span>
+  <div class="option-body">
+    <span class="option-text">Aplicar transformações diferentes a grupos distintos de colunas.</span>
+    <div class="explanation correct">
+      <strong>✅ Correto:</strong> Ele permite tratar variáveis numéricas, categóricas e textuais de forma coordenada dentro do mesmo fluxo.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">B</span>
+  <div class="option-body">
+    <span class="option-text">Reduzir automaticamente o número de colunas do dataset.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Redução de dimensionalidade é função de PCA ou seleção de features, não do ColumnTransformer.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">C</span>
+  <div class="option-body">
+    <span class="option-text">Treinar múltiplos modelos em paralelo.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> O componente organiza pré-processamento por coluna; não é um ensemble de estimadores.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">D</span>
+  <div class="option-body">
+    <span class="option-text">Converter um notebook em API REST.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Infraestrutura de deploy fica fora do escopo do transformer.
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+            <div class="info-box see-also">
+              <strong>Ver também:</strong> <a href="#cross-validation">Cross-Validation</a>, que deve ser sempre executada sobre um Pipeline.
+            </div>
+          </article>
+
+<article id="eda">
+            <h2>17. EDA com Pandas/Profiling</h2>
+            <img src="images/eda-report-rapido.svg" alt="Header" class="topic-img header-svg">
+<div class="info-box analogy">
+              <strong>Analogia:</strong> EDA é como fazer uma visita a um quarto novo. Você abre gavetas, olha armários, identifica o que está organizado, sujo, quebrado. Só depois você decide o que fazer com o espaço.
+            </div>
+            <img src="images/eda-1-rapido.jpg" alt="EDA com Pandas Profiling - imagem ilustrativa 1" class="topic-img">
+            <img src="images/eda-2-rapido.jpg" alt="EDA com Pandas Profiling - imagem ilustrativa 2" class="topic-img">
+            <div class="info-box summary">
+              <strong>Pontos-chave:</strong>
+              <ul>
+                <li><strong>Pandas describe:</strong> Estatísticas básicas de todas colunas</li>
+                <li><strong>Pandas profiling:</strong> Relatório automático completo (ydata-profiling)</li>
+                <li><strong>Missing values:</strong> Identificar e tratar valores nulos</li>
+                <li><strong>Correlations:</strong> heatmap de correlação entre features</li>
+                <li><strong>Distribution:</strong> Histogramas e boxplots para cada feature</li>
+              </ul>
+            </div>
+
+<div class="theory-foundation">
+  <h4>📚 Fundamentação Teórica</h4>
+  <p>EDA investiga distribuição, qualidade, correlações e outliers antes da modelagem. Ela conecta estatística descritiva com visualização exploratória.</p>
+  <p>Uma boa exploração reduz risco de decisões cegas e orienta transformações, métricas e hipóteses de negócio.</p>
+  <p><strong>Conceitos-chave:</strong></p>
+  <ul>
+    <li><strong>Distribuição:</strong> Forma de espalhamento dos valores.</li>
+    <li><strong>Outlier:</strong> Observação extrema que distorce análise.</li>
+    <li><strong>Correlação:</strong> Associação entre variáveis sem implicar causalidade.</li>
+  </ul>
+</div>
+            <div class="info-box practice">
+              <strong>Na Prática:</strong> Antes de criar qualquer modelo, a EDA revela insights óbvios que podem resolver o problema sem ML (ex: descobrir que 90% das reclamações vêm de uma única região com problema logístico).
+            </div>
+            <div class="info-box pitfalls">
+              <strong>Armadilhas Comuns:</strong> Ignorar a análise de **outliers**. Um único valor errado (ex: idade = 999) pode distorcer a média e desviar todo o comportamento de algoritmos sensíveis como a Regressão Linear.
+            </div>
+            
+      <div class="info-box interview interview-question">
+        <strong>Perguntas de Entrevista:</strong>
+        <p class="question-prompt">O que o método `.describe()` do Pandas retorna para colunas numéricas por padrão?</p>
+        <p class="correct-answer-badge">Resposta correta: <strong>A</strong></p>
+        <div class="answer-options">
+
+<div class="option" data-correct="true">
+  <span class="option-letter">A</span>
+  <div class="option-body">
+    <span class="option-text">Estatísticas descritivas como contagem, média, desvio, mínimo, quartis e máximo.</span>
+    <div class="explanation correct">
+      <strong>✅ Correto:</strong> Esse resumo rápido ajuda a detectar escala, dispersão e possíveis outliers logo no início da EDA.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">B</span>
+  <div class="option-body">
+    <span class="option-text">Um gráfico de dispersão comparando a coluna com o alvo.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Visualizações exigem bibliotecas gráficas; `.describe()` produz um sumário tabular.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">C</span>
+  <div class="option-body">
+    <span class="option-text">A lista de todos os valores únicos presentes na coluna.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Para isso usamos métodos como `.unique()` ou `.value_counts()`.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">D</span>
+  <div class="option-body">
+    <span class="option-text">O tempo que o modelo levaria para processar aquela coluna.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Pandas não estima custo de treino de modelos nesse método.
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+            <div class="info-box see-also">
+              <strong>Ver também:</strong> <a href="#feature-engineering">Feature Engineering</a> para tratar o que você descobriu na EDA.
+            </div>
+          </article>
+
+<article id="reducao-dimensionalidade">
+            <h2>18. Redução de Dimensionalidade</h2>
+            <img src="images/reducao-pca-rapido.svg" alt="Header" class="topic-img header-svg">
+<div class="info-box analogy">
+              <strong>Analogia:</strong> Redução de dimensionalidade é como fazer um resumo de um livro. Você quer manter a história, mas em menos páginas. PCA mantém a "direção" principal dos dados.
+            </div>
+            <img src="images/reducao-dimensionalidade-1-rapido.jpg" alt="Redução de Dimensionalidade - imagem ilustrativa 1" class="topic-img">
+            <img src="images/reducao-dimensionalidade-2-rapido.jpg" alt="Redução de Dimensionalidade - imagem ilustrativa 2" class="topic-img">
+            <div class="info-box summary">
+              <strong>Pontos-chave:</strong>
+              <ul>
+                <li><strong>PCA:</strong> Encontra eixos de maior variância, preserva global structure</li>
+                <li><strong>t-SNE:</strong> Preserva estrutura local (vizinhos), bom para visualização</li>
+                <li><strong>UMAP:</strong> Mais rápido que t-SNE, preserva mais estrutura global</li>
+                <li><strong>Scree Plot:</strong> Mostra quantos componentes explicam variância</li>
+                <li><strong>Sparse data:</strong> TruncatedSVD para matrizes esparsas</li>
+              </ul>
+            </div>
+
+<div class="theory-foundation">
+  <h4>📚 Fundamentação Teórica</h4>
+  <p>Redução de dimensionalidade busca preservar informação relevante em menos eixos. Isso reduz ruído, custo computacional e às vezes melhora visualização.</p>
+  <p>PCA preserva estrutura global linear; t-SNE e UMAP privilegiam vizinhança e visualização de grupos.</p>
+  <p><strong>Conceitos-chave:</strong></p>
+  <ul>
+    <li><strong>PCA:</strong> Componentes ortogonais de maior variância.</li>
+    <li><strong>Estrutura local:</strong> Relações de vizinhança entre pontos.</li>
+    <li><strong>Multicolinearidade:</strong> Redundância entre features originais.</li>
+  </ul>
+</div>
+            <div class="info-box practice">
+              <strong>Na Prática:</strong> Usado para visualizar datasets complexos com centenas de variáveis em gráficos 2D simples, permitindo identificar clusters de clientes ou padrões ocultos a olho nu.
+            </div>
+            <div class="info-box pitfalls">
+              <strong>Armadilhas Comuns:</strong> Usar **PCA** em dados não-escalonados. Como ele busca a variância máxima, features com escalas grandes (ex: Salário em milhares) "atropelarão" features com escalas pequenas (ex: Idade).
+            </div>
+            
+      <div class="info-box interview interview-question">
+        <strong>Perguntas de Entrevista:</strong>
+        <p class="question-prompt">Qual a principal diferença de aplicação entre o PCA e o t-SNE?</p>
+        <p class="correct-answer-badge">Resposta correta: <strong>A</strong></p>
+        <div class="answer-options">
+
+<div class="option" data-correct="true">
+  <span class="option-letter">A</span>
+  <div class="option-body">
+    <span class="option-text">PCA é mais indicado para compressão/globalidade, enquanto t-SNE é voltado para visualização local.</span>
+    <div class="explanation correct">
+      <strong>✅ Correto:</strong> PCA preserva variância global em transformação linear; t-SNE prioriza vizinhanças para revelar agrupamentos visuais.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">B</span>
+  <div class="option-body">
+    <span class="option-text">O PCA funciona apenas para dados categóricos e o t-SNE apenas para numéricos.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Ambos trabalham principalmente com representações numéricas.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">C</span>
+  <div class="option-body">
+    <span class="option-text">O t-SNE é sempre mais rápido que o PCA.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> PCA costuma ser bem mais rápido; t-SNE é iterativo e caro para bases grandes.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">D</span>
+  <div class="option-body">
+    <span class="option-text">O PCA aumenta o número de dimensões para melhorar acurácia.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> O objetivo do PCA é justamente reduzir dimensão retendo informação relevante.
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+            <div class="info-box see-also">
+              <strong>Ver também:</strong> <a href="#eda">EDA</a> para visualizar os dados antes da redução.
+            </div>
+          </article>
+
+<article id="gaussian-process">
+            <h2>19. Gaussian Processes</h2>
+            <img src="images/mlops-cycle-rapido.svg" alt="Header" class="topic-img header-svg">
+<div class="info-box analogy">
+              <strong>Analogia:</strong> GP é como ter um amigo que sabe fazer previsões com incerteza. Ele não dá um número, diz "acho que fica entre 10 e 20, provavelmente perto de 15". A incerteza é tão importante quanto a previsão.
+            </div>
+            <img src="images/gaussian-process-1-rapido.jpg" alt="Gaussian Process / Bayesian Emulation - imagem ilustrativa 1" class="topic-img">
+            <img src="images/gaussian-process-2-rapido.jpg" alt="Gaussian Process / Bayesian Emulation - imagem ilustrativa 2" class="topic-img">
+            <div class="info-box summary">
+              <strong>Pontos-chave:</strong>
+              <ul>
+                <li><strong>Kernel Functions:</strong> RBF, Matern, Periodic controlam a forma da função</li>
+                <li><strong>Uncertainty Quantification:</strong> Dá desvio padrão junto com predição</li>
+                <li><strong>Bayesian:</strong> Priors sobre funções, atualiza com evidências</li>
+                <li><strong>Computational Cost:</strong> O(n³) - proibitivo para grandes datasets</li>
+                <li><strong>Use cases:</strong> Otimização de hiperparâmetros, síntese de funções</li>
+              </ul>
+            </div>
+
+<div class="theory-foundation">
+  <h4>📚 Fundamentação Teórica</h4>
+  <p>Gaussian Processes modelam funções como distribuições probabilísticas. Em vez de uma única curva, o método fornece média e incerteza.</p>
+  <p>O kernel define suavidade e correlação entre pontos, o que torna a escolha estrutural tão importante quanto os dados.</p>
+  <p><strong>Conceitos-chave:</strong></p>
+  <ul>
+    <li><strong>Kernel:</strong> Função de covariância do processo.</li>
+    <li><strong>Posterior:</strong> Distribuição atualizada após observar dados.</li>
+    <li><strong>Incerteza:</strong> Grau de confiança associado à previsão.</li>
+  </ul>
+</div>
+            <div class="info-box practice">
+              <strong>Na Prática:</strong> Essencial em áreas como Meteorologia ou Mineração, onde você tem poucas medidas e precisa estimar valores em todo o mapa, sabendo exatamente onde a previsão é menos confiável.
+            </div>
+            <div class="info-box pitfalls">
+              <strong>Armadilhas Comuns:</strong> Tentar aplicar GPs em datasets com milhões de registros. Como a complexidade é O(n³), o tempo de processamento explodirá exponencialmente.
+            </div>
+            
+      <div class="info-box interview interview-question">
+        <strong>Perguntas de Entrevista:</strong>
+        <p class="question-prompt">Qual a maior vantagem de um Gaussian Process Regressor sobre uma Regressão Linear?</p>
+        <p class="correct-answer-badge">Resposta correta: <strong>A</strong></p>
+        <div class="answer-options">
+
+<div class="option" data-correct="true">
+  <span class="option-letter">A</span>
+  <div class="option-body">
+    <span class="option-text">Ele fornece predição acompanhada de incerteza para cada ponto.</span>
+    <div class="explanation correct">
+      <strong>✅ Correto:</strong> Em problemas críticos, saber o grau de confiança do modelo é tão importante quanto o valor previsto.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">B</span>
+  <div class="option-body">
+    <span class="option-text">Ele é muito mais rápido em grandes bases.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Gaussian Processes sofrem com custo cúbico e ficam caros com muitos dados.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">C</span>
+  <div class="option-body">
+    <span class="option-text">Ele dispensa o uso de kernels.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> O kernel é peça central do modelo porque define a covariância entre observações.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">D</span>
+  <div class="option-body">
+    <span class="option-text">Ele funciona apenas para classificação binária.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Há versões para regressão e classificação, com uso clássico em regressão.
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+            <div class="info-box see-also">
+              <strong>Ver também:</strong> <a href="#optuna">Optuna</a>, que utiliza processos Gaussianos em suas buscas Bayesianas.
+            </div>
+          </article>
+
+<article id="mlops">
+            <h2>20. MLOps</h2>
+            <img src="images/gaussian-process-rapido.svg" alt="Header" class="topic-img header-svg">
+<div class="info-box analogy">
+              <strong>Analogia:</strong> MLOps é como DevOps para Machine Learning. Não basta treinar um bom modelo uma vez - você precisa monitorar, atualizar, e garantir que ele continua performando em produção.
+            </div>
+            <img src="images/mlops-1-rapido.jpg" alt="MLOps e Monitoramento - imagem ilustrativa 1" class="topic-img">
+            <img src="images/mlops-2-rapido.jpg" alt="MLOps e Monitoramento - imagem ilustrativa 2" class="topic-img">
+            <div class="info-box summary">
+              <strong>Pontos-chave:</strong>
+              <ul>
+                <li><strong>Model Registry:</strong> Versionar modelos (MLflow, Weights & Biases)</li>
+                <li><strong>Feature Store:</strong> Centralizar features para treino e inferência</li>
+                <li><strong>Model Serving:</strong> API REST (FastAPI) ou batch prediction</li>
+                <li><strong>Monitoring:</strong> Data drift, model drift, business metrics</li>
+                <li><strong>CI/CD for ML:</strong> Automated training, validation, deployment</li>
+              </ul>
+            </div>
+
+<div class="theory-foundation">
+  <h4>📚 Fundamentação Teórica</h4>
+  <p>MLOps amplia o ciclo de vida do modelo para incluir versionamento, deploy, monitoramento e retreinamento. O modelo deixa de ser artefato estático e vira sistema vivo.</p>
+  <p>Sem observabilidade de drift, métricas e dados, um modelo bom no notebook pode falhar silenciosamente em produção.</p>
+  <p><strong>Conceitos-chave:</strong></p>
+  <ul>
+    <li><strong>Data drift:</strong> Mudança na distribuição das entradas.</li>
+    <li><strong>Model drift:</strong> Perda de qualidade pela mudança das relações aprendidas.</li>
+    <li><strong>Registry:</strong> Catálogo versionado de modelos e metadados.</li>
+  </ul>
+</div>
+            <div class="info-box practice">
+              <strong>Na Prática:</strong> Empresas como Uber e Netflix usam plataformas de MLOps para gerenciar milhares de modelos em tempo real, detectando quando um modelo precisa ser retreinado automaticamente.
+            </div>
+            <div class="info-box pitfalls">
+              <strong>Armadilhas Comuns:</strong> O "Silent Failure". Um modelo pode continuar respondendo APIs sem erros técnicos, mas com predições erradas porque os dados do mundo mudaram (**Data Drift**).
+            </div>
+            
+      <div class="info-box interview interview-question">
+        <strong>Perguntas de Entrevista:</strong>
+        <p class="question-prompt">O que caracteriza o fenômeno de “Model Drift”?</p>
+        <p class="correct-answer-badge">Resposta correta: <strong>A</strong></p>
+        <div class="answer-options">
+
+<div class="option" data-correct="true">
+  <span class="option-letter">A</span>
+  <div class="option-body">
+    <span class="option-text">A queda de performance causada por mudanças reais na relação entre features e alvo.</span>
+    <div class="explanation correct">
+      <strong>✅ Correto:</strong> O modelo continua tecnicamente funcionando, mas o mundo mudou e seus padrões antigos deixaram de representar o presente.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">B</span>
+  <div class="option-body">
+    <span class="option-text">O erro que ocorre quando o servidor fica sem memória.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Isso é falha de infraestrutura, não degradação estatística do modelo.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">C</span>
+  <div class="option-body">
+    <span class="option-text">A necessidade de migrar do Scikit-Learn para PyTorch.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Troca de framework é decisão tecnológica, não drift.
+    </div>
+  </div>
+</div>
+
+<div class="option" data-correct="false">
+  <span class="option-letter">D</span>
+  <div class="option-body">
+    <span class="option-text">Quando o tipo de dado de entrada muda inesperadamente.</span>
+    <div class="explanation wrong">
+      <strong>❌ Errado:</strong> Mudança de schema é um problema operacional; drift trata de distribuições e relações estatísticas.
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+            <div class="info-box see-also">
+              <strong>Ver também:</strong> <a href="#pipelines">Sklearn Pipelines</a> para garantir que o deploy seja idêntico ao treino.
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="back-to-top" id="backToTop" title="Voltar ao topo">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Curso ML/DS Study. Conteúdo baseado nos materiais originais da Study.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
